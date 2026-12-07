@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare model results on Math Gym benchmarks for mathematical reasoning.">
+  <meta name="description" content="Math Gym evaluates mathematical reasoning. Explore the Lean Theorem Proving benchmark, model leaderboards, and evaluation guides.">
   <meta name="theme-color" content="#f6f7fb">
   <link rel="icon" type="image/svg+xml" href="../proof-mark.svg">
   <link rel="stylesheet" href="../rankings.css">
@@ -16,11 +16,17 @@
       --accent: #4338a5;
       --line: #e1e4ef;
       --panel: #f0effe;
+      --optimization: #6952bb;
+      --combinatorics: #276b90;
+      --probability: #227665;
+      --tcs: #95601d;
       --sans: Inter, system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 18px; }
     body { margin: 0; background: #f6f7fb; color: var(--ink); font: 1rem/1.55 var(--sans); }
-    h1, h2, p { margin: 0; }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
     a { color: var(--accent); text-underline-offset: 0.22em; }
     :focus-visible { outline: 3px solid #6c46cf; outline-offset: 3px; }
     .wrap { width: min(1180px, calc(100% - 56px)); margin-inline: auto; }
@@ -29,17 +35,50 @@
     .masthead { border-bottom: 1px solid var(--line); background: #fff; }
     .masthead .wrap, .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; }
     .masthead .wrap { min-height: 60px; padding-block: 9px; }
-    .brand { display: inline-flex; gap: 9px; align-items: center; font-size: 1.125rem; font-weight: 740; letter-spacing: -0.025em; }
+    .brand { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); font-size: 1.125rem; font-weight: 740; letter-spacing: -0.025em; text-decoration: none; }
     .brand img { border-radius: 5px; }
     .masthead nav { display: flex; flex-wrap: wrap; gap: 9px 23px; }
     .masthead nav a, .foot a { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
-    .masthead nav a[aria-current] { color: var(--accent); font-weight: 700; }
     .masthead nav a:hover, .foot a:hover { color: var(--accent); text-decoration: underline; }
     .page-head {
-      padding: clamp(20px, 3.6vw, 42px) 0 clamp(18px, 3vw, 28px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(215px, 0.8fr);
+      align-items: center;
+      gap: 16px clamp(20px, 5vw, 64px);
+      padding: clamp(20px, 3vw, 36px) 0 clamp(18px, 2.5vw, 26px);
     }
-    .page-head h1 { font-size: clamp(2rem, 5.6vw, 3.4rem); line-height: 1.1; letter-spacing: -0.059em; font-weight: 760; }
-    .page-head p { margin-top: 7px; color: var(--muted); }
+    .page-head h1 { font-size: clamp(2.25rem, 5.6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.059em; font-weight: 760; }
+    .intro-copy p { max-width: 59ch; margin-top: 8px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 7px 12px; align-items: center; margin-top: 13px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 0.875rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button:hover { border-color: #b8acef; }
+    .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .primary:hover { background: #362a89; }
+    .example {
+      display: grid;
+      gap: 4px;
+      padding: 15px clamp(12px, 2vw, 21px);
+      color: #fff;
+      border-radius: 12px;
+      background:
+        linear-gradient(90deg, #ffffff0e 1px, transparent 1px) 50% 50% / 19px 19px,
+        linear-gradient(#ffffff0e 1px, transparent 1px) 50% 50% / 19px 19px,
+        linear-gradient(130deg, #272955, #3f3779);
+    }
+    .example p { color: #e2dcff; font: 0.75rem/1.4 var(--mono); }
+    .example a { justify-self: start; color: #fff; font-weight: 675; }
+    .example code { color: #e2dcff; font: 0.75rem/1.35 var(--mono); overflow-wrap: anywhere; }
     .layout {
       display: grid;
       grid-template-columns: minmax(180px, 0.27fr) minmax(0, 1fr);
@@ -73,29 +112,108 @@
     }
     .benchmark-heading h2 { font-size: clamp(1.25rem, 3.2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.038em; }
     .benchmark-heading p { margin-top: 3px; color: var(--muted); font-size: 0.875rem; }
-    .benchmark-heading a {
-      padding: 6px 10px;
+    .section { margin-top: clamp(30px, 5vw, 54px); }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-bottom: 10px;
+    }
+    .section-heading h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -0.04em; line-height: 1.2; }
+    .section-heading a { font-size: 0.875rem; font-weight: 650; }
+    .benchmark-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
       border: 1px solid var(--line);
-      border-radius: 7px;
+      border-radius: 13px;
       background: #fff;
-      font-size: 0.875rem;
-      font-weight: 650;
+      overflow: hidden;
+    }
+    .overview-copy, .coverage { padding: clamp(13px, 2.5vw, 24px); }
+    .overview-copy p { max-width: 55ch; color: var(--muted); }
+    .overview-copy p + p { margin-top: 9px; }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin: 14px 0 0;
+    }
+    .tiers > div { padding: 8px 10px; border-radius: 7px; background: var(--panel); }
+    .tiers dt { color: var(--accent); font-size: 0.875rem; font-weight: 690; }
+    .tiers dd { color: var(--muted); font-size: 0.875rem; }
+    .coverage { background: #fafafe; border-left: 1px solid var(--line); }
+    .coverage figcaption { margin-bottom: 8px; font-weight: 700; }
+    .coverage-bars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 11px; align-items: center; color: var(--muted); font-size: 0.8125rem; }
+    .coverage-bar { display: flex; overflow: hidden; gap: 2px; height: 9px; border-radius: 4px; }
+    .coverage-bar span { flex: var(--count) 1 0; background: var(--field-color); }
+    .optimization { --field-color: var(--optimization); }
+    .combinatorics { --field-color: var(--combinatorics); }
+    .probability { --field-color: var(--probability); }
+    .tcs { --field-color: var(--tcs); }
+    .coverage table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: left; font-size: 0.8125rem; }
+    .coverage :is(th,td) { padding: 4px 4px 4px 0; border-bottom: 1px solid var(--line); }
+    .coverage :is(th,td):not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .coverage tbody tr:last-child :is(th,td) { border-bottom: 0; }
+    .coverage thead { color: var(--muted); }
+    .coverage tbody th { font-weight: 530; }
+    .coverage tbody th::before { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 2px; background: var(--field-color); content: ""; }
+    .doc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .doc-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: 3px 10px;
+      padding: 13px clamp(9px, 1.6vw, 16px);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
       text-decoration: none;
     }
-    .benchmark-heading a:hover { border-color: #b8acef; }
-    .benchmark-heading + .benchmark-heading { margin-top: 15px; }
+    .doc-card:hover { background: #fbfaff; border-color: #b8acef; }
+    .doc-icon {
+      display: grid;
+      place-items: center;
+      grid-row: span 2;
+      width: 29px;
+      height: 29px;
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--accent);
+      font: 700 0.8125rem/1 var(--mono);
+    }
+    .doc-card h3 { font-size: 1rem; font-weight: 690; line-height: 1.35; }
+    .doc-card p { color: var(--muted); font-size: 0.875rem; }
+    .updates { display: grid; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+    .updates li { display: grid; grid-template-columns: minmax(94px, 0.19fr) minmax(0, 1fr); gap: 2px 14px; padding: 11px 0; }
+    .updates li + li { border-top: 1px solid var(--line); }
+    .updates time { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+    .updates h3 { font-size: 0.9375rem; font-weight: 700; }
+    .updates h3 a { color: inherit; text-decoration: none; }
+    .updates h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .updates p { margin-top: 2px; color: var(--muted); font-size: 0.875rem; }
     .foot { margin-top: 28px; padding-block: 14px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 6px 14px; }
     @media (max-width: 820px) {
       .wrap { width: calc(100% - 36px); }
       .layout { grid-template-columns: 1fr; gap: 4px; }
       .sidebar nav { display: flex; flex-wrap: wrap; gap: 7px; }
       .sidebar h2 { margin-bottom: 5px; }
     }
+    @media (max-width: 640px) {
+      .page-head { grid-template-columns: 1fr; gap: 12px; }
+      .example { display: none; }
+      .benchmark-overview, .doc-grid { grid-template-columns: 1fr; }
+      .coverage { border-top: 1px solid var(--line); border-left: 0; }
+    }
     @media (max-width: 440px) {
       .wrap { width: calc(100% - 24px); }
       .brand { font-size: 1rem; }
       .masthead nav { gap: 7px 13px; }
       .masthead nav a { font-size: 0.8125rem; }
+      .updates li { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -103,19 +221,33 @@
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
     <div class="wrap">
-      <div class="brand"><img src="../proof-mark.svg" width="28" height="28" alt="">Math Gym</div>
+      <a class="brand" href="./"><img src="../proof-mark.svg" width="28" height="28" alt="">Math Gym</a>
       <nav aria-label="Main navigation">
-        <a href="./" aria-current="page">Leaderboards</a>
-        <a href="../docs/en/">Documentation</a>
+        <a href="#leaderboards">Leaderboards</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#docs">Docs</a>
+        <a href="#updates">Updates</a>
       </nav>
     </div>
   </header>
   <main class="wrap" id="main">
-    <div class="page-head">
-      <h1>Math Gym Leaderboards</h1>
-      <p>Model performance on mathematical reasoning benchmarks.</p>
-    </div>
-    <div class="layout">
+    <section class="page-head" aria-labelledby="project-title">
+      <div class="intro-copy">
+        <h1 id="project-title">Math Gym</h1>
+        <p>Math Gym evaluates how AI models reason about mathematics. Its first benchmark tests whether models can write proofs that Lean independently verifies.</p>
+        <div class="actions">
+          <a class="button primary" href="#leaderboards">View leaderboard</a>
+          <a class="button" href="../docs/en/">Read the docs</a>
+        </div>
+      </div>
+      <aside class="example" aria-label="Example benchmark task">
+        <p>Example task · Tier 1</p>
+        <a href="../?task=probability%2Ffreedman-martingale-tail#tasks">Freedman’s martingale tail bound</a>
+        <code>Task.FreedmanTail.theorem_4_1_freedman_inequality</code>
+      </aside>
+    </section>
+
+    <div class="layout" id="leaderboards">
       <aside class="sidebar">
         <h2 id="benchmarks">Benchmarks</h2>
         <nav aria-labelledby="benchmarks">
@@ -130,17 +262,111 @@
             <h2 id="theorem-title">Theorem Proving</h2>
             <p>Lean 4 formal proofs across two difficulty tiers</p>
           </div>
-          <a href="../">Benchmark and task explorer</a>
+          <a class="button" href="../">Benchmark and task explorer</a>
         </div>
         <math-gym-rankings protocol-href="../docs/en/scoring.html">
           <noscript><p>Enable JavaScript to view the interactive leaderboard or open the <a href="../docs/en/scoring.html">scoring guide</a>.</p></noscript>
         </math-gym-rankings>
       </section>
     </div>
+
+    <section class="section" id="benchmark" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <h2 id="overview-title">About Theorem Proving</h2>
+        <a href="../docs/en/overview.html">Project overview</a>
+      </div>
+      <div class="benchmark-overview">
+        <div class="overview-copy">
+          <p>The benchmark contains 40 theorems. For each task, a model receives a fixed Lean statement and up to two hours to submit a proof in a pinned Lean 4 and Mathlib environment.</p>
+          <p>The judge checks the target type, the kernel proof, and the axioms the proof depends on. The pass rate is the share of tasks with an accepted proof.</p>
+          <dl class="tiers">
+            <div><dt>Tier 1 · Foundation</dt><dd>20 tasks across four fields</dd></div>
+            <div><dt>Tier 2 · Challenge</dt><dd>20 tasks, 16 in optimization</dd></div>
+          </dl>
+        </div>
+        <figure class="coverage">
+          <figcaption>Task coverage by tier</figcaption>
+          <div class="coverage-bars" aria-hidden="true">
+            <span>Tier 1</span>
+            <div class="coverage-bar">
+              <span class="optimization" style="--count:5"></span><span class="combinatorics" style="--count:5"></span><span class="probability" style="--count:5"></span><span class="tcs" style="--count:5"></span>
+            </div>
+            <span>Tier 2</span>
+            <div class="coverage-bar">
+              <span class="optimization" style="--count:16"></span><span class="combinatorics" style="--count:3"></span><span class="probability" style="--count:1"></span>
+            </div>
+          </div>
+          <table aria-label="Task counts by field and tier">
+            <thead><tr><th scope="col">Field</th><th scope="col">Tier 1</th><th scope="col">Tier 2</th></tr></thead>
+            <tbody>
+              <tr><th class="optimization" scope="row">Optimization</th><td>5</td><td>16</td></tr>
+              <tr><th class="combinatorics" scope="row">Combinatorics</th><td>5</td><td>3</td></tr>
+              <tr><th class="probability" scope="row">Probability</th><td>5</td><td>1</td></tr>
+              <tr><th class="tcs" scope="row">Theoretical computer science</th><td>5</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="docs" aria-labelledby="docs-title">
+      <div class="section-heading">
+        <h2 id="docs-title">Documentation</h2>
+        <a href="../docs/en/">All documentation</a>
+      </div>
+      <div class="doc-grid">
+        <a class="doc-card" href="../docs/en/quickstart.html">
+          <span class="doc-icon" aria-hidden="true">&gt;_</span>
+          <h3>Quickstart</h3>
+          <p>Set up the environment and run your first theorem proving task.</p>
+        </a>
+        <a class="doc-card" href="../docs/en/scoring.html">
+          <span class="doc-icon" aria-hidden="true">✓</span>
+          <h3>How scoring works</h3>
+          <p>Read a pass rate, understand score sources, and interpret the CSV.</p>
+        </a>
+        <a class="doc-card" href="../#tasks">
+          <span class="doc-icon" aria-hidden="true">⊢</span>
+          <h3>Explore tasks</h3>
+          <p>Browse the 40 Lean targets by tier, field, or keyword.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="updates" aria-labelledby="updates-title">
+      <div class="section-heading"><h2 id="updates-title">Latest updates</h2></div>
+      <ol class="updates">
+        <li>
+          <time datetime="2026-12-08">Dec 8, 2026</time>
+          <div>
+            <h3><a href="#benchmark">Benchmark overview on the homepage</a></h3>
+            <p>Added task coverage for both tiers and shortcuts to evaluation guides.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-07">Dec 7, 2026</time>
+          <div>
+            <h3><a href="https://github.com/Project-Formula/math-gym-lean-pages/commit/0bf9599807df4464eb486e86c04c95982c255835">English leaderboard and tier comparisons</a></h3>
+            <p>Added model search, a chart view, and side-by-side tier results.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-28">Nov 28, 2026</time>
+          <div>
+            <h3><a href="https://github.com/Project-Formula/math-gym-lean-pages/commit/3467b996e1487ac451ff0e2a781febd23205cf1e">Theorem Proving results snapshot</a></h3>
+            <p>Published the final Tier 2 result for Claude Opus 5.5 and clarified model versions.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
   </main>
   <footer class="wrap foot">
     <span>Math Gym · Project Formula</span>
-    <a href="https://github.com/Project-Formula/math-gym-lean-pages">Website source</a>
+    <nav aria-label="Project resources">
+      <a href="../docs/en/citation.html">Citation</a>
+      <a href="../docs/en/contribute.html">Contribute</a>
+      <a href="https://github.com/Project-Formula/math-gym-lean-pages">Website source</a>
+    </nav>
   </footer>
   <script src="../rankings.js"></script>
 </body>
