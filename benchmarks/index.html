@@ -3,236 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Math Gym benchmarks and model leaderboards for mathematical reasoning.">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Compare model results on Math Gym benchmarks for mathematical reasoning.">
+  <meta name="theme-color" content="#f6f7fb">
   <link rel="icon" type="image/svg+xml" href="../proof-mark.svg">
-  <title>Math Gym Benchmarks · Project Formula</title>
+  <link rel="stylesheet" href="../rankings.css">
+  <title>Math Gym Leaderboards · Project Formula</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f8f7f3;
-      --white: #fffefa;
-      --ink: #20233e;
-      --muted: #5d6072;
-      --line: #dedde4;
-      --accent: #393d80;
-      --accent-wash: #efeff8;
-      --orange: #a74127;
-      --serif: "STIX Two Text", Georgia, "Times New Roman", serif;
-      --sans: Inter, ui-sans-serif, system-ui, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+      --ink: #202446;
+      --muted: #5d647a;
+      --accent: #4338a5;
+      --line: #e1e4ef;
+      --panel: #f0effe;
+      --sans: Inter, system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 24px; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 var(--sans); }
-    h1, h2, h3, p, figure, dl, dd { margin: 0; }
-    a { color: var(--accent); text-underline-offset: 0.23em; }
-    button { font: inherit; }
-    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
-    .wrap { width: min(1152px, calc(100% - 72px)); margin-inline: auto; }
-    .eyebrow {
-      color: var(--accent);
-      font: 600 0.75rem/1.5 var(--mono);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .skip {
-      position: absolute;
-      z-index: 2;
-      top: 12px;
-      left: 12px;
-      padding: 8px 14px;
-      background: var(--white);
-      transform: translateY(-180%);
-    }
+    body { margin: 0; background: #f6f7fb; color: var(--ink); font: 1rem/1.55 var(--sans); }
+    h1, h2, p { margin: 0; }
+    a { color: var(--accent); text-underline-offset: 0.22em; }
+    :focus-visible { outline: 3px solid #6c46cf; outline-offset: 3px; }
+    .wrap { width: min(1180px, calc(100% - 56px)); margin-inline: auto; }
+    .skip { position: absolute; left: 12px; top: 8px; padding: 8px 12px; background: white; transform: translateY(-150%); }
     .skip:focus { transform: none; }
-    .masthead { border-bottom: 1px solid var(--line); }
-    .masthead .wrap, .footer {
+    .masthead { border-bottom: 1px solid var(--line); background: #fff; }
+    .masthead .wrap, .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; }
+    .masthead .wrap { min-height: 60px; padding-block: 9px; }
+    .brand { display: inline-flex; gap: 9px; align-items: center; font-size: 1.125rem; font-weight: 740; letter-spacing: -0.025em; }
+    .brand img { border-radius: 5px; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: 9px 23px; }
+    .masthead nav a, .foot a { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
+    .masthead nav a[aria-current] { color: var(--accent); font-weight: 700; }
+    .masthead nav a:hover, .foot a:hover { color: var(--accent); text-decoration: underline; }
+    .page-head {
+      padding: clamp(20px, 3.6vw, 42px) 0 clamp(18px, 3vw, 28px);
+    }
+    .page-head h1 { font-size: clamp(2rem, 5.6vw, 3.4rem); line-height: 1.1; letter-spacing: -0.059em; font-weight: 760; }
+    .page-head p { margin-top: 7px; color: var(--muted); }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.27fr) minmax(0, 1fr);
+      gap: 18px clamp(18px, 3vw, 34px);
+      align-items: start;
+    }
+    .sidebar { min-width: 0; }
+    .sidebar h2 { margin-bottom: 8px; color: var(--muted); font-size: 0.8125rem; font-weight: 660; }
+    .benchmark-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border: 1px solid #ded9fb;
+      border-radius: 8px;
+      background: var(--panel);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .benchmark-link:hover { background: #e7e2ff; }
+    .benchmark-icon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: #fff; font: 1rem/1 ui-monospace, monospace; }
+    .benchmark-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px 24px;
+      gap: 8px 16px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 12px 0 6px;
     }
-    .masthead .wrap { min-height: 70px; padding-block: 10px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font: 700 1.45rem/1 var(--serif); }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 33px;
-      height: 33px;
+    .benchmark-heading h2 { font-size: clamp(1.25rem, 3.2vw, 1.75rem); line-height: 1.2; letter-spacing: -0.038em; }
+    .benchmark-heading p { margin-top: 3px; color: var(--muted); font-size: 0.875rem; }
+    .benchmark-heading a {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
       border-radius: 7px;
-      color: #fffefa;
-      background: #292d54;
-      font: 400 1.2rem/1 var(--mono);
-    }
-    .masthead nav { display: flex; gap: clamp(16px, 3vw, 34px); }
-    .masthead nav a, .footer a { color: inherit; font-size: 0.875rem; text-decoration: none; }
-    .masthead nav a:hover, .footer a:hover { text-decoration: underline; }
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr minmax(0, 1.06fr);
-      align-items: center;
-      gap: clamp(24px, 6vw, 80px);
-      padding-block: clamp(34px, 5vw, 66px) clamp(32px, 4vw, 48px);
-      border-bottom: 1px solid var(--line);
-    }
-    h1 {
-      margin: 12px 0 16px;
-      font: 500 clamp(3.45rem, 6.7vw, 6rem)/0.94 var(--serif);
-      letter-spacing: -0.068em;
-    }
-    h1 span { display: block; color: var(--accent); font-style: italic; }
-    .lede { max-width: 34ch; margin-bottom: 24px; color: var(--muted); font-size: 1.05rem; }
-    .primary {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 8px 17px;
-      border-radius: 6px;
-      color: #fff;
-      background: var(--accent);
+      background: #fff;
       font-size: 0.875rem;
       font-weight: 650;
       text-decoration: none;
     }
-    .primary:hover { background: #2b2e65; }
-    .surface {
-      position: relative;
-      overflow: hidden;
-      min-width: 0;
-      height: clamp(228px, 26vw, 310px);
-      border: 1px solid #35395d;
-      border-radius: 12px;
-      background:
-        linear-gradient(#bfc4fe10 1px, transparent 1px) center / 22px 22px,
-        linear-gradient(90deg, #bfc4fe10 1px, transparent 1px) center / 22px 22px,
-        radial-gradient(ellipse at 54% 38%, #343866, #222644 74%);
-    }
-    .surface canvas { display: block; width: 100%; height: 100%; }
-    .surface figcaption {
-      position: absolute;
-      inset: auto 0 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 16px;
-      color: #ebebfd;
-      background: #222644;
-      border-top: 1px solid #44496e;
-      font: 0.8125rem/1.4 var(--mono);
-    }
-    .slice { display: flex; align-items: center; gap: 8px; color: #ffbd9e; }
-    .slice::before { content: ""; width: 13px; border-top: 2px solid currentColor; }
-    .directory {
-      display: grid;
-      grid-template-columns: minmax(236px, 0.93fr) minmax(0, 2.25fr);
-      align-items: start;
-      gap: clamp(22px, 3.1vw, 38px);
-      padding-block: 33px 44px;
-    }
-    .section-label { margin-bottom: 12px; font-weight: 600; }
-    .benchmark, .board {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-    }
-    .benchmark { padding: 19px; border-top: 3px solid var(--accent); }
-    .benchmark + .benchmark { margin-top: 12px; }
-    .benchmark h3 { margin-bottom: 7px; font: 600 1.46rem/1.13 var(--serif); letter-spacing: -0.025em; }
-    .benchmark h3 a { color: inherit; text-decoration: none; }
-    .benchmark h3 a:hover { text-decoration: underline; }
-    .summary { color: var(--muted); font-size: 0.9375rem; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      margin: 16px 0;
-      padding: 12px 0;
-      border-block: 1px solid var(--line);
-    }
-    .stats > div { display: flex; flex-direction: column; }
-    .stats > div + div { padding-left: 12px; border-left: 1px solid var(--line); }
-    .stats dt { color: var(--muted); font-size: 0.8125rem; }
-    .stats dd { order: -1; font: 500 1.45rem/1.15 var(--serif); }
-    .benchmark-links { display: grid; justify-items: start; gap: 7px; font-size: 0.875rem; }
-    .benchmark-links a:first-child { font-weight: 650; }
-    .board + .board { margin-top: 18px; }
-    .board-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 16px;
-      padding: 18px 20px 15px;
-    }
-    .board-header h3 { font: 500 clamp(1.65rem, 3vw, 2.2rem)/1.05 var(--serif); letter-spacing: -0.035em; }
-    .snapshot { margin-top: 5px; color: var(--muted); font-size: 0.8125rem; }
-    .tabs { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: var(--accent-wash); }
-    .tabs[hidden], [role="tabpanel"][hidden] { display: none; }
-    .tabs button {
-      min-height: 34px;
-      padding: 4px 12px;
-      border: 1px solid transparent;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--accent);
-      font-size: 0.875rem;
-      font-weight: 650;
-      cursor: pointer;
-    }
-    .tabs button:hover { background: var(--white); }
-    .tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
-    .table-wrap { overflow-x: auto; }
-    .tier-label { margin: 0; padding: 0 20px 8px; font-size: 0.9375rem; }
-    [role="tabpanel"] .tier-label { display: none; }
-    table { border-collapse: collapse; width: 100%; text-align: left; font-size: 0.9375rem; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); }
-    :is(th, td):first-child { padding-left: 20px; }
-    :is(th, td):last-child { padding-right: 20px; }
-    thead th {
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      background: #f4f3f8;
-      font-size: 0.8125rem;
-      font-weight: 600;
-    }
-    tbody th { font-weight: 600; }
-    .rank, .solved, .rate { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .rank { width: 1%; color: var(--muted); }
-    .solved { width: 1%; color: var(--muted); text-align: right; }
-    .rate { width: 30%; text-align: right; }
-    .rate-cell { display: grid; grid-template-columns: minmax(20px, 1fr) 4ch; align-items: center; gap: 9px; color: var(--accent); font-weight: 650; }
-    meter { appearance: none; width: 100%; height: 6px; }
-    meter::-webkit-meter-bar { border: 0; background: var(--accent-wash); }
-    meter::-webkit-meter-optimum-value { background: var(--accent); }
-    meter::-moz-meter-bar { background: var(--accent); }
-    .board-foot { padding: 12px 20px 14px; color: var(--muted); font-size: 0.8125rem; }
-    .board-foot p + p { margin-top: 4px; }
-    .footer { padding-block: 17px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
-    @media (max-width: 760px) {
+    .benchmark-heading a:hover { border-color: #b8acef; }
+    .benchmark-heading + .benchmark-heading { margin-top: 15px; }
+    .foot { margin-top: 28px; padding-block: 14px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+    @media (max-width: 820px) {
       .wrap { width: calc(100% - 36px); }
-      .directory { grid-template-columns: 1fr; }
-      .stats { max-width: 330px; }
+      .layout { grid-template-columns: 1fr; gap: 4px; }
+      .sidebar nav { display: flex; flex-wrap: wrap; gap: 7px; }
+      .sidebar h2 { margin-bottom: 5px; }
     }
-    @media (max-width: 600px) {
-      .hero { grid-template-columns: 1fr; gap: 24px; }
-      .hero h1 { font-size: clamp(3.45rem, 10.5vw, 5rem); }
-      .hero .surface { height: clamp(192px, 46vw, 265px); }
-    }
-    @media (max-width: 420px) {
-      .masthead nav { gap: 14px; }
+    @media (max-width: 440px) {
+      .wrap { width: calc(100% - 24px); }
+      .brand { font-size: 1rem; }
+      .masthead nav { gap: 7px 13px; }
       .masthead nav a { font-size: 0.8125rem; }
-      .masthead .wrap { min-height: 60px; gap: 10px; }
-      .brand { font-size: 1.25rem; gap: 7px; }
-      .brand-mark { width: 29px; height: 29px; }
-      .board-header, .board-foot { padding-inline: 12px; }
-      th, td { padding-inline: 5px; }
-      :is(th, td):first-child { padding-left: 12px; }
-      :is(th, td):last-child { padding-right: 12px; }
-      .rate { width: 1%; white-space: normal; }
-      .rate-cell { display: inline; }
-      meter { display: none; }
     }
   </style>
 </head>
@@ -240,183 +103,45 @@
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
     <div class="wrap">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">⊢</span>Math Gym</div>
+      <div class="brand"><img src="../proof-mark.svg" width="28" height="28" alt="">Math Gym</div>
       <nav aria-label="Main navigation">
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#leaderboards">Leaderboards</a>
+        <a href="./" aria-current="page">Leaderboards</a>
+        <a href="../docs/en/">Documentation</a>
       </nav>
     </div>
   </header>
-
   <main class="wrap" id="main">
-    <section class="hero" aria-labelledby="title">
-      <div>
-        <p class="eyebrow">Project Formula</p>
-        <h1 id="title">Math Gym <span>Benchmarks</span></h1>
-        <p class="lede">Track how models perform on mathematical tasks, starting with formal proofs checked in Lean.</p>
-        <a class="primary" href="#leaderboards">Browse leaderboards</a>
-      </div>
-      <figure class="surface">
-        <canvas id="saddle" role="img" aria-label="Wireframe of a saddle surface with its parabolic cross-section highlighted"></canvas>
-        <figcaption><span>z = x² − y²</span><span class="slice">y = 0</span></figcaption>
-      </figure>
-    </section>
-
-    <div class="directory">
-      <section id="benchmarks" aria-labelledby="benchmark-heading">
-        <h2 class="eyebrow section-label" id="benchmark-heading">Benchmarks</h2>
-        <article class="benchmark">
-          <h3><a href="#theorem-proving">Theorem Proving</a></h3>
-          <p class="summary">Prove mathematical theorems in Lean across optimization, combinatorics, probability, and theoretical computer science.</p>
-          <dl class="stats">
-            <div><dt>Tasks</dt><dd>40</dd></div>
-            <div><dt>Tiers</dt><dd>2</dd></div>
-            <div><dt>Fields</dt><dd>4</dd></div>
-          </dl>
-          <div class="benchmark-links">
-            <a href="https://project-formula.github.io/math-gym-lean-pages/">Benchmark website · GitHub Pages</a>
-            <a href="https://project-formula.github.io/math-gym-lean-pages/#tasks">Explore tasks</a>
+    <div class="page-head">
+      <h1>Math Gym Leaderboards</h1>
+      <p>Model performance on mathematical reasoning benchmarks.</p>
+    </div>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2 id="benchmarks">Benchmarks</h2>
+        <nav aria-labelledby="benchmarks">
+          <a class="benchmark-link" href="#theorem-proving" aria-current="location">
+            <span class="benchmark-icon" aria-hidden="true">⊢</span>Theorem Proving
+          </a>
+        </nav>
+      </aside>
+      <section id="theorem-proving" aria-labelledby="theorem-title">
+        <div class="benchmark-heading">
+          <div>
+            <h2 id="theorem-title">Theorem Proving</h2>
+            <p>Lean 4 formal proofs across two difficulty tiers</p>
           </div>
-        </article>
-      </section>
-
-      <section id="leaderboards" aria-labelledby="leaderboard-heading">
-        <h2 class="eyebrow section-label" id="leaderboard-heading">Leaderboards</h2>
-        <article class="board" id="theorem-proving" aria-labelledby="theorem-title">
-          <div class="board-header">
-            <div>
-              <h3 id="theorem-title">Theorem Proving</h3>
-              <p class="snapshot">Results from <time datetime="2026-11-28">Nov 28, 2026</time></p>
-            </div>
-            <div class="tabs" role="tablist" aria-label="Theorem Proving difficulty tiers" hidden>
-              <button id="theorem-tier-1-tab" type="button" role="tab" aria-controls="theorem-tier-1">Tier 1</button>
-              <button id="theorem-tier-2-tab" type="button" role="tab" aria-controls="theorem-tier-2">Tier 2</button>
-            </div>
-          </div>
-
-          <section id="theorem-tier-1">
-            <h4 class="tier-label">Tier 1</h4>
-            <div class="table-wrap">
-              <table aria-label="Theorem Proving Tier 1 results">
-                <thead><tr><th scope="col" class="rank">Rank</th><th scope="col">Model</th><th scope="col" class="solved">Passed</th><th scope="col" class="rate">Pass rate</th></tr></thead>
-                <tbody>
-                  <tr><td class="rank">1</td><th scope="row">Claude Opus 5.5</th><td class="solved">18 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="90" aria-hidden="true"></meter>90%</span></td></tr>
-                  <tr><td class="rank">1</td><th scope="row">Grok 4.7</th><td class="solved">18 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="90" aria-hidden="true"></meter>90%</span></td></tr>
-                  <tr><td class="rank">3</td><th scope="row">Kimi K3.1 Pro</th><td class="solved">14 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="70" aria-hidden="true"></meter>70%</span></td></tr>
-                  <tr><td class="rank">4</td><th scope="row">DeepSeek V4 Pro</th><td class="solved">4 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="20" aria-hidden="true"></meter>20%</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="board-foot">
-              <p>Kimi K3.1 Pro’s Tier 1 result comes from the team summary. At this snapshot, 19 of 20 tasks had been scored.</p>
-              <p><a href="https://project-formula.github.io/math-gym-lean-pages/#tier-1">Full Tier 1 leaderboard</a></p>
-            </div>
-          </section>
-
-          <section id="theorem-tier-2">
-            <h4 class="tier-label">Tier 2</h4>
-            <div class="table-wrap">
-              <table aria-label="Theorem Proving Tier 2 results">
-                <thead><tr><th scope="col" class="rank">Rank</th><th scope="col">Model</th><th scope="col" class="solved">Passed</th><th scope="col" class="rate">Pass rate</th></tr></thead>
-                <tbody>
-                  <tr><td class="rank">1</td><th scope="row">GPT-6 Sol</th><td class="solved">15 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="75" aria-hidden="true"></meter>75%</span></td></tr>
-                  <tr><td class="rank">1</td><th scope="row">GPT-6 Astra</th><td class="solved">15 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="75" aria-hidden="true"></meter>75%</span></td></tr>
-                  <tr><td class="rank">3</td><th scope="row">Claude Opus 5.5</th><td class="solved">11 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="55" aria-hidden="true"></meter>55%</span></td></tr>
-                  <tr><td class="rank">4</td><th scope="row">Kimi K3.1 Pro</th><td class="solved">5 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="25" aria-hidden="true"></meter>25%</span></td></tr>
-                  <tr><td class="rank">5</td><th scope="row">DeepSeek V4.1 Flash-1017</th><td class="solved">3 / 20</td><td class="rate"><span class="rate-cell"><meter max="100" value="15" aria-hidden="true"></meter>15%</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="board-foot"><a href="https://project-formula.github.io/math-gym-lean-pages/#tier-2">Full Tier 2 leaderboard</a></div>
-          </section>
-        </article>
+          <a href="../">Benchmark and task explorer</a>
+        </div>
+        <math-gym-rankings protocol-href="../docs/en/scoring.html">
+          <noscript><p>Enable JavaScript to view the interactive leaderboard or open the <a href="../docs/en/scoring.html">scoring guide</a>.</p></noscript>
+        </math-gym-rankings>
       </section>
     </div>
   </main>
-
-  <footer class="wrap footer">
+  <footer class="wrap foot">
     <span>Math Gym · Project Formula</span>
-    <a href="https://project-formula.github.io/math-gym-lean-pages/docs/en/">Theorem Proving documentation</a>
+    <a href="https://github.com/Project-Formula/math-gym-lean-pages">Website source</a>
   </footer>
-
-  <script>
-    for (const tablist of document.querySelectorAll('[role="tablist"]')) {
-      const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-      const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-
-      function selectTab(index) {
-        tabs.forEach((tab, position) => {
-          const selected = position === index;
-          tab.setAttribute('aria-selected', String(selected));
-          tab.tabIndex = selected ? 0 : -1;
-          panels[position].hidden = !selected;
-        });
-      }
-
-      panels.forEach((panel, index) => {
-        panel.setAttribute('role', 'tabpanel');
-        panel.setAttribute('aria-labelledby', tabs[index].id);
-        panel.tabIndex = 0;
-      });
-      tabs.forEach((tab, index) => tab.addEventListener('click', () => selectTab(index)));
-      tablist.addEventListener('keydown', event => {
-        const index = tabs.indexOf(document.activeElement);
-        let next;
-        switch (event.key) {
-          case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
-          case 'ArrowRight': next = (index + 1) % tabs.length; break;
-          case 'Home': next = 0; break;
-          case 'End': next = tabs.length - 1; break;
-          default: return;
-        }
-        event.preventDefault();
-        selectTab(next);
-        tabs[next].focus();
-      });
-      selectTab(0);
-      tablist.hidden = false;
-    }
-
-    const canvas = document.getElementById('saddle');
-    const drawing = canvas.getContext('2d');
-    if (drawing) {
-      const extent = 1.16;
-      const caption = canvas.nextElementSibling;
-      const draw = () => {
-        const { width, height } = canvas.getBoundingClientRect();
-        const ratio = window.devicePixelRatio || 1;
-        canvas.width = Math.round(width * ratio);
-        canvas.height = Math.round(height * ratio);
-        drawing.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        const plotHeight = height - caption.offsetHeight;
-        const scale = Math.min(width * 0.36, plotHeight * 0.35);
-        function curve(fixed, alongX, color, lineWidth) {
-          drawing.beginPath();
-          for (let step = 0; step <= 48; step++) {
-            const varying = extent * (step / 24 - 1);
-            const x = alongX ? varying : fixed;
-            const y = alongX ? fixed : varying;
-            const z = x * x - y * y;
-            const left = width * 0.5 + scale * (1.13 * x - 0.88 * y);
-            const top = plotHeight * 0.49 + scale * (0.31 * x + 0.35 * y - 0.64 * z);
-            if (step === 0) drawing.moveTo(left, top);
-            else drawing.lineTo(left, top);
-          }
-          drawing.strokeStyle = color;
-          drawing.lineWidth = lineWidth;
-          drawing.stroke();
-        }
-        for (let line = -9; line <= 9; line++) {
-          const fixed = extent * line / 9;
-          curve(fixed, false, 'rgba(167, 173, 255, 0.52)', 0.8);
-          curve(fixed, true, 'rgba(191, 197, 255, 0.62)', 0.8);
-        }
-        curve(0, true, '#ffae8a', 2);
-      };
-      draw();
-      new ResizeObserver(draw).observe(canvas);
-    }
-  </script>
+  <script src="../rankings.js"></script>
 </body>
 </html>
