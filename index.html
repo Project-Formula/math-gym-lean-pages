@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Math Gym · Benchmarks</title>
   <link rel="canonical" href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/">
-  <noscript><meta http-equiv="refresh" content="0; url=https://project-formula.github.io/math-gym-lean-pages/benchmarks/"></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html"></noscript>
   <script>
     const tasks = {
       "probability/continuous-markov-process": "https://project-formula.github.io/math-gym-theorem-proving/#continuous-markov-process",
@@ -26,7 +26,7 @@
 };
     const id = new URLSearchParams(location.search).get('task');
     const section = location.hash;
-    let destination = 'https://project-formula.github.io/math-gym-lean-pages/benchmarks/';
+    let destination = 'https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html';
     if (id && Object.hasOwn(tasks, id)) {
       destination = tasks[id];
     } else if (section === '#tasks') {
@@ -39,6 +39,6 @@
 </head>
 <body>
   <h1>Math Gym</h1>
-  <p><a href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/">Browse benchmarks</a>.</p>
+  <p><a href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html">Browse benchmarks</a>.</p>
 </body>
 </html>
