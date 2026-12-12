@@ -7,30 +7,31 @@
   <link rel="canonical" href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/">
   <noscript><meta http-equiv="refresh" content="0; url=https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html"></noscript>
   <script>
-    const tasks = {
-      "probability/continuous-markov-process": "https://project-formula.github.io/math-gym-theorem-proving/#continuous-markov-process",
-      "theoretical-computer-science/optimal-pac-sample-complexity": "https://project-formula.github.io/math-gym-theorem-proving/#optimal-pac-sample-complexity",
-      "optimization/quadratic-constraint-duality": "https://project-formula.github.io/math-gym-theorem-proving/#quadratic-constraint-duality",
-      "probability/freedman-martingale-tail": "https://project-formula.github.io/math-gym-theorem-proving/#freedman-martingale-tail",
-      "combinatorics/chowla-residue-sumsets": "https://project-formula.github.io/math-gym-theorem-proving/#chowla-residue-sumsets",
-      "combinatorics/expectation-threshold-equivalence": "https://project-formula.github.io/math-gym-theorem-proving/#expectation-threshold-equivalence",
-      "combinatorics/talagrand-discrete-convexity": "https://project-formula.github.io/math-gym-theorem-proving/#talagrand-discrete-convexity",
-      "optimization/asymmetric-phase-barrier": "https://project-formula.github.io/math-gym-theorem-proving/#asymmetric-phase-barrier",
-      "optimization/exact-frontier": "https://project-formula.github.io/math-gym-theorem-proving/#exact-frontier",
-      "probability/ltf-low-degree-fourier-weight": "https://project-formula.github.io/math-gym-theorem-proving/#ltf-low-degree-fourier-weight",
-      "combinatorics/spread-thinning-domination": "https://project-formula.github.io/math-gym-theorem-proving/#spread-thinning-domination",
-      "optimization/exact-symmetric-phase": "https://project-formula.github.io/math-gym-theorem-proving/#exact-symmetric-phase",
-      "optimization/kernel-rearrangement": "https://project-formula.github.io/math-gym-theorem-proving/#kernel-rearrangement",
-      "optimization/optimal-tree-classification": "https://project-formula.github.io/math-gym-theorem-proving/#optimal-tree-classification",
-      "optimization/sgd-gaussian-lower": "https://project-formula.github.io/math-gym-theorem-proving/#sgd-gaussian-lower"
-};
+    const tasks = new Set([
+      "probability/continuous-markov-process",
+      "theoretical-computer-science/optimal-pac-sample-complexity",
+      "optimization/quadratic-constraint-duality",
+      "probability/freedman-martingale-tail",
+      "combinatorics/chowla-residue-sumsets",
+      "combinatorics/expectation-threshold-equivalence",
+      "combinatorics/talagrand-discrete-convexity",
+      "optimization/asymmetric-phase-barrier",
+      "optimization/exact-frontier",
+      "probability/ltf-low-degree-fourier-weight",
+      "combinatorics/spread-thinning-domination",
+      "optimization/exact-symmetric-phase",
+      "optimization/kernel-rearrangement",
+      "optimization/optimal-tree-classification",
+      "optimization/sgd-gaussian-lower",
+    ]);
+    const catalog = 'https://github.com/Project-Formula/math-gym-theorem-proving/tree/main/tasks/public';
     const id = new URLSearchParams(location.search).get('task');
     const section = location.hash;
     let destination = 'https://project-formula.github.io/math-gym-lean-pages/benchmarks/index.html';
-    if (id && Object.hasOwn(tasks, id)) {
-      destination = tasks[id];
+    if (tasks.has(id)) {
+      destination = catalog + '/' + id;
     } else if (section === '#tasks') {
-      destination = 'https://project-formula.github.io/math-gym-theorem-proving/#tasks';
+      destination = catalog;
     } else if (section === '#leaderboard' || section === '#leaderboards') {
       destination = 'https://project-formula.github.io/math-gym-theorem-proving/leaderboard/';
     }

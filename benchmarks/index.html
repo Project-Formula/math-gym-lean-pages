@@ -6,62 +6,42 @@
   <meta name="description" content="Browse the published Math Gym benchmarks for mathematical reasoning.">
   <title>Math Gym · Benchmarks</title>
   <link rel="canonical" href="https://project-formula.github.io/math-gym-lean-pages/benchmarks/">
+  <link rel="stylesheet" href="/math-gym-theorem-proving/theme.css">
   <script>
     if (location.hash === '#leaderboard' || location.hash === '#leaderboards') {
       location.replace('https://project-formula.github.io/math-gym-theorem-proving/leaderboard/');
     }
   </script>
   <style>
-    :root {
-      color-scheme: light dark;
-      --paper: #fbfaf7;
-      --ink: #1d2430;
-      --muted: #526174;
-      --line: #d9dfdd;
-      --accent: #15565f;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #151c24;
-        --ink: #edf3f7;
-        --muted: #acbccc;
-        --line: #344451;
-        --accent: #8fdae0;
-      }
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
-    main, footer { width: min(100% - 2.5rem, 57rem); margin-inline: auto; }
-    header { padding: clamp(2.5rem, 8vw, 5.5rem) 0 2.2rem; border-bottom: 1px solid var(--line); }
-    h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; margin: 0; }
-    h1 { font-size: clamp(3rem, 8.5vw, 5rem); letter-spacing: -.05em; }
-    h2 { font-size: 1.55rem; }
-    h3 { font-size: clamp(1.55rem, 4vw, 2.1rem); }
-    p { margin: .55rem 0 0; color: var(--muted); max-width: 66ch; }
-    a { color: var(--accent); text-underline-offset: .18em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    section { padding: 1.8rem 0 1.5rem; }
-    .catalogue { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1rem; margin: 1rem 0 0; }
-    article { padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: .45rem; }
+    .benchmarks { padding-block: clamp(1.8rem, 4vw, 2.9rem); }
+    .benchmarks h2 { font-size: clamp(1.95rem, 3vw, 2.6rem); letter-spacing: -.035em; line-height: 1.15; }
+    .catalogue { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .catalogue article { padding: clamp(1.2rem, 3.25vw, 2.25rem); background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; }
+    .catalogue h3 { font-size: clamp(1.65rem, 3vw, 2.15rem); letter-spacing: -.04em; line-height: 1.15; }
+    .catalogue h3 a { color: var(--ink); }
+    .catalogue p { margin-top: .75rem; max-width: 66ch; color: var(--quiet); }
     .links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.2rem; margin-top: 1.1rem; font-size: .94rem; }
-    .primary { padding: .26rem .65rem; border: 1px solid var(--accent); border-radius: .25rem; font-weight: 650; }
-    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 1rem 0 2.5rem; font-size: .9rem; }
+    .site .links .catalog { background: var(--highlight); color: var(--accent); }
+    .site .links .catalog:hover { background: var(--visual); }
+    .site .links .catalog:focus-visible { outline-color: var(--accent); }
   </style>
 </head>
-<body>
+<body class="site">
   <main>
-    <header>
-      <h1>Math Gym</h1>
-      <p>Benchmarks for evaluating mathematical reasoning.</p>
+    <header class="intro">
+      <div class="wrap">
+        <h1>Math Gym</h1>
+        <p>Benchmarks for evaluating mathematical reasoning.</p>
+      </div>
     </header>
-    <section aria-labelledby="benchmarks">
+    <section class="wrap benchmarks" aria-labelledby="benchmarks">
       <h2 id="benchmarks">Benchmarks</h2>
       <div class="catalogue">
         <article id="theorem-proving">
           <h3><a href="https://project-formula.github.io/math-gym-theorem-proving/">Theorem Proving</a></h3>
           <p>Interactive theorem proving in Lean 4. The public release contains 15 problems across combinatorics, optimization, probability, and theoretical computer science.</p>
           <nav class="links" aria-label="Theorem Proving">
-            <a class="primary" href="https://project-formula.github.io/math-gym-theorem-proving/">Browse tasks</a>
+            <a class="catalog" href="https://project-formula.github.io/math-gym-theorem-proving/">Explore benchmark</a>
             <a href="https://project-formula.github.io/math-gym-theorem-proving/leaderboard/">Leaderboard</a>
             <a href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md">Evaluation guide</a>
           </nav>
@@ -69,6 +49,6 @@
       </div>
     </section>
   </main>
-  <footer>Project Formula</footer>
+  <footer class="wrap footer">Project Formula</footer>
 </body>
 </html>
