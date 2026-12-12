@@ -126,7 +126,7 @@
     .section-heading a { font-size: 0.875rem; font-weight: 650; }
     .benchmark-overview {
       display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
       border: 1px solid var(--line);
       border-radius: 13px;
       background: #fff;
@@ -237,15 +237,15 @@
         <h1 id="project-title">Math Gym</h1>
         <p>Math Gym evaluates how AI models reason about mathematics. Its first benchmark tests whether models can write proofs that Lean independently verifies.</p>
         <div class="actions">
-          <a class="button primary" href="#leaderboards">View leaderboard</a>
-          <a class="button" href="https://project-formula.github.io/math-gym-lean-pages/docs/en/">Read the docs</a>
+          <a class="button primary" href="#leaderboards">View historical leaderboard</a>
+          <a class="button" href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md">Read the evaluation guide</a>
         </div>
       </div>
       <aside class="example" aria-label="Example benchmark task">
-        <p>Example task · Tier 1 · GitHub problem statement</p>
-        <a href="https://github.com/Project-Formula/math-gym-lean/blob/main/problems/theorem-proving/probability/freedman-martingale-tail/tasks/public/PROBLEM.md">Freedman’s martingale tail bound</a>
+        <p>Example task · Official benchmark</p>
+        <a href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/tasks/public/probability/freedman-martingale-tail/PROBLEM.md">Freedman’s martingale tail bound</a>
         <code>Task.FreedmanTail.theorem_4_1_freedman_inequality</code>
-        <a class="example-details" href="https://project-formula.github.io/math-gym-lean-pages/?task=probability%2Ffreedman-martingale-tail#tasks">View task details</a>
+        <a class="example-details" href="https://project-formula.github.io/math-gym-theorem-proving/#freedman-martingale-tail">View task details</a>
       </aside>
     </section>
 
@@ -262,12 +262,12 @@
         <div class="benchmark-heading">
           <div>
             <h2 id="theorem-title">Theorem Proving</h2>
-            <p>Lean 4 formal proofs across two difficulty tiers</p>
+            <p>Archived model results from the predecessor evaluation</p>
           </div>
-          <a class="button" href="https://project-formula.github.io/math-gym-lean-pages/">Benchmark and task explorer</a>
+          <a class="button" href="https://project-formula.github.io/math-gym-theorem-proving/">Official 15-task benchmark</a>
         </div>
-        <math-gym-rankings protocol-href="https://project-formula.github.io/math-gym-lean-pages/docs/en/scoring.html">
-          <noscript><p>Enable JavaScript to view the interactive leaderboard or open the <a href="https://project-formula.github.io/math-gym-lean-pages/docs/en/scoring.html">scoring guide</a>.</p></noscript>
+        <math-gym-rankings protocol-href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md#3-grade-and-collect">
+          <noscript><p>Enable JavaScript to view the interactive leaderboard or open the <a href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md#3-grade-and-collect">scoring guide</a>.</p></noscript>
         </math-gym-rankings>
       </section>
     </div>
@@ -275,62 +275,36 @@
     <section class="section" id="benchmark" aria-labelledby="overview-title">
       <div class="section-heading">
         <h2 id="overview-title">About Theorem Proving</h2>
-        <a href="https://project-formula.github.io/math-gym-lean-pages/docs/en/overview.html">Project overview</a>
+        <a href="https://project-formula.github.io/math-gym-theorem-proving/">Project overview</a>
       </div>
       <div class="benchmark-overview">
         <div class="overview-copy">
-          <p>The benchmark contains 40 theorems. For each task, a model receives a fixed Lean statement and up to two hours to submit a proof in a pinned Lean 4 and Mathlib environment.</p>
+          <p>The official benchmark contains 15 theorems. A model receives a fixed Lean statement and up to two hours to submit a proof in a pinned Lean 4 and Mathlib environment.</p>
           <p>The judge checks the target type, the kernel proof, and the axioms the proof depends on. The pass rate is the share of tasks with an accepted proof.</p>
-          <dl class="tiers">
-            <div><dt>Tier 1 · Foundation</dt><dd>20 tasks across four fields</dd></div>
-            <div><dt>Tier 2 · Challenge</dt><dd>20 tasks, 16 in optimization</dd></div>
-          </dl>
         </div>
-        <figure class="coverage">
-          <figcaption>Task coverage by tier</figcaption>
-          <div class="coverage-bars" aria-hidden="true">
-            <span>Tier 1</span>
-            <div class="coverage-bar">
-              <span class="optimization" style="--count:5"></span><span class="combinatorics" style="--count:5"></span><span class="probability" style="--count:5"></span><span class="tcs" style="--count:5"></span>
-            </div>
-            <span>Tier 2</span>
-            <div class="coverage-bar">
-              <span class="optimization" style="--count:16"></span><span class="combinatorics" style="--count:3"></span><span class="probability" style="--count:1"></span>
-            </div>
-          </div>
-          <table aria-label="Task counts by field and tier">
-            <thead><tr><th scope="col">Field</th><th scope="col">Tier 1</th><th scope="col">Tier 2</th></tr></thead>
-            <tbody>
-              <tr><th class="optimization" scope="row">Optimization</th><td>5</td><td>16</td></tr>
-              <tr><th class="combinatorics" scope="row">Combinatorics</th><td>5</td><td>3</td></tr>
-              <tr><th class="probability" scope="row">Probability</th><td>5</td><td>1</td></tr>
-              <tr><th class="tcs" scope="row">Theoretical computer science</th><td>5</td><td>0</td></tr>
-            </tbody>
-          </table>
-        </figure>
       </div>
     </section>
 
     <section class="section" id="docs" aria-labelledby="docs-title">
       <div class="section-heading">
         <h2 id="docs-title">Documentation</h2>
-        <a href="https://project-formula.github.io/math-gym-lean-pages/docs/en/">All documentation</a>
+        <a href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md">All documentation</a>
       </div>
       <div class="doc-grid">
-        <a class="doc-card" href="https://project-formula.github.io/math-gym-lean-pages/docs/en/quickstart.html">
+        <a class="doc-card" href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md#1-prepare-lean-and-mathlib">
           <span class="doc-icon" aria-hidden="true">&gt;_</span>
           <h3>Quickstart</h3>
           <p>Set up the environment and run your first theorem proving task.</p>
         </a>
-        <a class="doc-card" href="https://project-formula.github.io/math-gym-lean-pages/docs/en/scoring.html">
+        <a class="doc-card" href="https://github.com/Project-Formula/math-gym-theorem-proving/blob/main/eval/README.md#3-grade-and-collect">
           <span class="doc-icon" aria-hidden="true">✓</span>
           <h3>How scoring works</h3>
-          <p>Read a pass rate, understand score sources, and interpret the CSV.</p>
+          <p>Check a submission and collect results from the independent judge.</p>
         </a>
-        <a class="doc-card" href="https://project-formula.github.io/math-gym-lean-pages/#tasks">
+        <a class="doc-card" href="https://project-formula.github.io/math-gym-theorem-proving/#tasks">
           <span class="doc-icon" aria-hidden="true">⊢</span>
           <h3>Explore tasks</h3>
-          <p>Browse the 40 Lean targets by tier, field, or keyword.</p>
+          <p>Browse the 15 Lean targets by mathematical field.</p>
         </a>
       </div>
     </section>
@@ -365,9 +339,9 @@
   <footer class="wrap foot">
     <span>Math Gym · Project Formula</span>
     <nav aria-label="Project resources">
-      <a href="https://project-formula.github.io/math-gym-lean-pages/docs/en/citation.html">Citation</a>
-      <a href="https://project-formula.github.io/math-gym-lean-pages/docs/en/contribute.html">Contribute</a>
-      <a href="https://github.com/Project-Formula/math-gym-lean-pages">Website source</a>
+      <a href="https://github.com/Project-Formula/math-gym-theorem-proving#attribution">Citation</a>
+      <a href="https://github.com/Project-Formula/math-gym-theorem-proving/issues">Contribute</a>
+      <a href="https://github.com/Project-Formula/math-gym-theorem-proving">Benchmark repository</a>
     </nav>
   </footer>
   <script src="../rankings.js"></script>
